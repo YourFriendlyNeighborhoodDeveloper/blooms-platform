@@ -2,6 +2,10 @@
 
 Designed and built by **Ryan Keeling**, Abraxas Technologies.
 
+**Live concept site:** [abraxas-blooms-concept.pages.dev](https://abraxas-blooms-concept.pages.dev), the static
+customer-facing concept on Cloudflare Pages. The full platform (shop, planner, dashboard and Flora) runs as a
+staging demonstration in Docker; see [Getting started](#getting-started) to run it yourself.
+
 A full-stack platform for a florist and event-decor business in Saginaw, Michigan: an online shop
 with real delivery and capacity rules, a wedding and event planner, a team dashboard that runs the
 business day to day, and **Flora**, an AI concierge for website chat and phone calls.
@@ -103,9 +107,17 @@ Node with Hono, PostgreSQL 17 with Kysely, and Zod on the server. Stripe, Resend
 (optional), the OpenAI API for Flora (optional), and any S3-compatible storage as integrations. Vitest
 and Playwright for tests. Fonts are self-hosted (Fraunces and Instrument Sans, both SIL OFL).
 
-## Getting started
+## Prerequisites
 
-Needs Node 22 or newer, and Docker for the local database.
+| Requirement | Version | Needed for |
+| --- | --- | --- |
+| Node.js | 22 or newer | Site, API, worker and build (TypeScript 5.9, Vite 7) |
+| npm | Bundled with Node.js | Installing dependencies |
+| Docker with Compose | Any current release | The local PostgreSQL 17 database (`postgres:17-alpine`) |
+| Playwright browsers | `npx playwright install` | Browser tests only |
+| Stripe, OpenAI, Twilio, Resend | Optional test-mode keys | Real payments, Flora, phone calls and email. Without them, payments are simulated and email is recorded |
+
+## Getting started
 
 ```sh
 npm install
